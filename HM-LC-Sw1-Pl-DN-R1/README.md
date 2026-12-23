@@ -11,6 +11,7 @@
 
 - Thread im HomeMatic-Forum zu diesem Gerät: [RWE/Innogy/Livisi Zwischenstecker Innen PSS](https://homematic-forum.de/forum/viewtopic.php?f=76&t=64286)
 
+- Torx 6 zum Öffnen des Gehäuses benötigt
 
 ## Bilder
 

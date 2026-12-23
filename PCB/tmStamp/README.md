@@ -105,7 +105,22 @@ Oder man nimmt die normalen mit 12,5mm Höhe, belässt die Höhe wie sie ist bzw
 ![pic](Images/tmStamp_Bestellung.png)
 
 
-## Verbesserungen für's nächste Redesign
+## BODLEVEL Arduino Pro Mini
+
+Der Arduino Pro Mini hat bei Lieferung normalerweise eine per Fuses programmierte Brown-Out Detection bei einem Schwellwert von 2,7V.<br>
+Diese Programmierung ist einerseits wegen der "Babbling Idiot" Problematik (siehe dort) problematisch, anderseits ist dieser Schwellwert bei Einsatz des optionalen Reset-Bausteins MCP111T-240 (Schwellwert 2,32V) falsch.<br>
+Diese Fuse sollte so umprogrammiert werden, dass die Brown-Out Detection auf "BOD Disabled" steht.
+
+![pic](Images/ArduinoProMini_Default_BODLEVEL_2_7V.png)
+
+Die empohlene Programmierung für die Fuses des Arduino Pro Mini ist:<br>
+```Low 0xFF High 0xDA Extended 0xFF```
+<br><br>
+
+![pic](Images/Fuses.png)
+
+
+## Redesign
 
 ###### Version 1.00
 
