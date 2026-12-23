@@ -421,9 +421,7 @@ Gute Erfahrungen habe ich z.B. mit JLCPCB gemacht, die Platinen kosten meisten n
 
 ## OpenCCU Installation
 
-Einstellungen/Systemsteuerung/Zusatzsoftware -> Datei [hb-tm-devices-addon.tgz](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn/CCU_RM) installieren.
-
-![pic](Images/HB-UNI-Sensor1_Install.png)
+Das Gerät wird ab OpenCCU Version 3.89.16.20261223 nativ unterstützt, kein AddOn notwendig.
 
 
 ## OpenCCU WebUI
@@ -433,8 +431,6 @@ Der angemeldete Sensor auf OpenCCU:
 ![pic](Images/HB-UNI-Sensor1_WebUI.png)
 
 ![pic](Images/HB-UNI-Sensor1_Parameter.png)
-
-![pic](Images/HB-UNI-Sensor2_DigitalerEingang.png)
 
 
 ## FHEM Installation
@@ -452,7 +448,7 @@ FHEM user *kpwg*
 
 ## Offseteinstellungen für Temperatur, Luftdruck und Luftfeuchte über WebUI
 
-- Ab HB-UNI-Sensor1 Version V1.40 und HB-TM-Devices-AddOn V2.60 können die Offsetwerte für Temperatur, Luftdruck und Luftfeuchte über das WebUI eingestellt werden.
+- Ab HB-UNI-Sensor1 Version V1.40 können die Offsetwerte für Temperatur, Luftdruck und Luftfeuchte über das WebUI eingestellt werden.
 
 - Achtung, für negative Werte mit Kommastelle gibt es in einigen RaspberryMatic Versionen (z.B. 3.57.4.20210320) einen [Bug - ProofAndSetValue #1058](https://github.com/OpenCCU/OpenCCU/issues/1058), durch den man nur ganzzahlige negative Werte einstellen kann.<br>
 Bei der RaspberryMatic Version 3.53.34.20201121 ist der Bug noch nicht vorhanden.
@@ -471,73 +467,6 @@ HB-UNI-Sensor1 intern wird jedoch auch bei der Luftfeuchte mit Kommastelle gerec
 `//#define NDEBUG`
 
 ![pic](Images/Serial_Log.png)
-
-
-## Benutzerspezifische Sensordaten
-
-Ab HB-TM-Devices-AddOn Version 2.51 habe ich die Möglichkeiten für benutzerspezifischen Daten bzw. ein benutzerspezifisches Datenlayout erweitert.<br>
-Neu ab dieser Version sind 5 weitere Sensoren-Templates HB-UNI-Sensor2..6 die man nach eigen Wünschen gestalten kann.<br>
-Diese haben neue Device Model IDs bekommen (F112..F116), eigene install/uninstall-Skripte sowie eigene Firmware-xml.
-
-###### Ein Benutzer, der das Datenlayout eines Sensors ändern möchte, kann dies mit folgenden Schritten erreichen:
-
-- hb-uni-sensorX.xml auf das gewünschte Datenlayout anpassen, siehe Beispiel hb-uni-sensor2.xml
-- dazu passend die Senderoutine im Sketch HB-UNI-SensorX.ino ändern so dass die Payload zum xml passt, im init() der WeatherEventMsg:<br>
-`    class WeatherEventMsg : public Message {`<br>
-`    public:`<br>
-`      void init() {..`<br>
-- weiterhin im Sketch HB-UNI-SensorX.ino sicherstellen das die richtige Device Model ID (F112..F116), passend zum xml, verwendet wird
-- das neue hb-uni-sensorX.xml unter<br>
-`  /usr/local/addons/hb-tm-devices-addon/customized_firmware`<br>
-  ablegen
-- Neustarten der Zentrale
-- Anlernen des neuen Sensors
-
-###### Das AddOn Skript sorgt dafür, dass die alternativen Firmware xml-Dateien bei Aktionen wie:
-
-- AddOn Update-Installation,
-- Einspielen eines RM/CCU Backups,
-- Update der RM/CCU Firmware
-wieder in das richtige Verzeichnis kopiert und in der Zentrale berücksichtigt werden.
-
-###### Ich habe dazu ein paar kurze Beispiele gemacht:
-
-###### hb-uni-sensor2.xml
-
-Hier ist der Datenpunkt Digitaler Eingang ('Ventilposition' im WebUI) eingefügt, dafür sind die beiden Datenpunkte Absolute Luftfeuchte und Taupunkt weggelassen.<br>
-Dazu habe ich einen passendes HB-UNI-Sensor2 Sketch gemacht.<br>
-
-![pic](Images/HB-UNI-Sensor2_WebUI.png)
-
-Dieser sketch liegt mit im /Arduino Verzeichnis. Er muss in .ino umbenannt werden und für die Arduino-IDE muss das Verzeichnis dann HB-UNI-Sensor2 heißen (Bei der Arduino-IDE müssen Sketch-Name und Verzeichnisname gleich sein).<br>
-Und es darf beim Kompilieren nur ein .ino pro Verzeichnis vorhanden sein!
-
-###### hb-uni-sensor4.xml
-
-Ist identisch zu hb-uni-sensor2.xml, nur als Dummy vorgehalten.
-
-###### hb-uni-sensor5.xml
-
-Ein neuer Datenpunkt für den UV-Sensor VEML6070 wurde ergänzt, der per define im Sketch unterstützt wird.<br>
-Der Datenpunkt 'Ventilposition' (Digitaler Eingang) wurde entfernt.
-
-###### hb-uni-sensor6.xml
-
-Ein neuer Datenpunkt für den UV-Sensor VEML6075 wurde ergänzt, der per define im Sketch unterstützt wird.<br>
-Der Datenpunkt 'Ventilposition' (Digitaler Eingang) wurde entfernt.
-
-###### Außerdem noch der Hinweis das bei Änderungen am xml immer eventuell vorhandene dazugehörigen Geräte mit dieser Device Model ID in der Zentrale abgelernt/gelöscht und nach der xml Änderung wieder neu angelernt werden müssen.
-
-###### Die verwendeten Device Model IDs:
-
-| Sensor | Device Model |
-|---|---|
-| HB-UNI-Sensor1 | 0xF103 |
-| HB-UNI-Sensor2 | 0xF112 |
-| HB-UNI-Sensor3 | 0xF113 |
-| HB-UNI-Sensor4 | 0xF114 |
-| HB-UNI-Sensor5 | 0xF115 |
-| HB-UNI-Sensor6 | 0xF116 |
 
 
 ## Trägheit verschiedener Temperatursensoren

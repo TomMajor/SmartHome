@@ -63,15 +63,6 @@
 ![pic](Images/Built-up/HB-Dis-EP-42BW_2.jpg)
 
 
-## AddOn für OpenCCU
-
-- meine Version des HB-Dis-EP-42BW ePaper Addon aus dem Jahr 2019 (Stripdown aus Jérômes JP-HB-Devices-addon nur für das ePaper) wurde eingestellt.
-
-- Dafür kommt jetzt bei mir die neue und erweiterte Version [HB-TM-JP-AddOn-Reduced](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-JP-AddOn-Reduced) zum Einsatz, die nebem dem HB-Dis-EP-42BW ePaper Gerät auch noch die Geräte HB-RC-12-EP und HB-OU-MP3-LED kann.
-
-:warning: Achtung, bitte entweder nur Jérômes JP-HB-Devices-addon oder das HB-TM-JP-AddOn-Reduced installieren, niemals beide AddOn gleichzeitig, das wird nicht funktionieren!
-
-
 ## Script Helper
 
 - Mit dem Script Helper kann man mit minimalem Aufwand aus HomeMatic Skripten heraus Texte an das ePaper Display senden.

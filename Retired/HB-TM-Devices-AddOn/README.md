@@ -1,6 +1,11 @@
 
 # HB-TM-Devices-AddOn
 
+## :warning: 23.12.2026: Status Retired
+
+- Ab OpenCCU Version 3.89.16.20261223 haben die Homebrew-Geräte von jp112sdl (JP-HB-Devices-addon) und meine (HB-TM-Devices-AddOn) native Unterstützung in OpenCCU bekommen.<br>
+Das AddOn ist deshalb nicht mehr nötig und wird nicht mehr unterstützt.
+
 
 ## Unterstützte Geräte
 
@@ -30,6 +35,9 @@
 
 
 ## Change Log
+
+- 2.63 - 23.12.2026
+  - Status Retired
 
 - 2.63 - 01.03.2026
   - HB-SEN-LJet, Firmware 1.1, neuer Datenpunkt 'Distanz', default keine Peiltabelle, Update Intervall default 4h

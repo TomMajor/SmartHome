@@ -8,9 +8,9 @@
   - Trocken/Wasser Erkennung (4 Elektroden, 2+2)
   - Trocken/Feucht/Wasser Erkennung (5 Elektroden, 2+2+1)
 - per define *WDS2_STANDARD / WDS2_CUSTOM* im Sketch sind zwei Varianten möglich:
-  - HM-Sec-WDS-2 Original, keine Add-On Installation nötig
-  - HB-Sec-WDS-2, dieser hat zusätzlich die Batteriespannung des Gerätes als Datenpunkt in der Zentrale, dafür ist mein [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) erforderlich
-- Verpolschutz
+  - HM-Sec-WDS-2 Original
+  - HB-Sec-WDS-2, dieser hat zusätzlich die Batteriespannung des Gerätes als Datenpunkt in der Zentrale, dafür ist OpenCCU ab Version 3.89.16.20261223 erforderlich
+  Verpolschutz
 - (Optional) Echte Batteriespannungsmessung unter Last
 - (Optional) Reset-Baustein MCP111 (Schutz vor "Babbling Idiot")
 
@@ -88,8 +88,7 @@
 
 ## Web-UI / HomeMatic-Zentrale
 
-Der HB-Sec-WDS-2 wird ab Version 2.54 meines [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) unterstützt.<br>
-Das ist nur bei der Variante WDS2_CUSTOM notwendig, für die Variante WDS2_STANDARD ist kein Add-On nötig.
+Das Gerät wird ab OpenCCU Version 3.89.16.20261223 nativ unterstützt, kein AddOn notwendig.
 
 ![pic](Images/HB-Sec-WDS-2_WebU.png)
 

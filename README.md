@@ -4,14 +4,6 @@
 **Various SmartHome Projects, Devices, Information and Examples including AskSinPP usage**
 
 
-## AddOn Kompatibilität
-
-|  | AddOn | Version | Status | letzte getestete Firmware (OpenCCU) |
-|---|---|---|---|---|
-| :heavy_check_mark: | [HB-TM-Devices-AddOn](HB-TM-Devices-AddOn)       | 2.63 | lauffähig unter OpenCCU | 3.85.7.20260131 |
-| :heavy_check_mark: | [HB-TM-JP-AddOn-Reduced](HB-TM-JP-AddOn-Reduced) | 2.14 | lauffähig unter OpenCCU | 3.85.7.20260131 |
-
-
 ## Disclaimer
 
 |   |
@@ -93,17 +85,6 @@ Bei Fragen oder Problemen also bitte in den entsprechenden Threads im [HomeMatic
 :arrow_right: [Projektseite tmStamp](https://github.com/TomMajor/SmartHome/tree/master/PCB/tmStamp)
 
 
-## HB-UNI-Sensor-Blitz
-
-- Der HB-UNI-Sensor-Blitz ist ein Homebrew HomeMatic-Sensor zur Erkennung von Blitzen, basierend auf dem AS3935 Franklin-Blitzsensor IC
-- Der AS3935 ist ein programmierbarer Sensor, der Blitzaktivitäten in einer Entfernung von bis zu 40 km erkennen kann. Er verwendet einen proprietären, fest verdrahteten Algorithmus, um Rauschen und künstlich verursachte Störfaktoren herauszufiltern und die Entfernung zur Gewitterfront abzuschätzen
-- Alle Parameter des Chips sind über das HomeMatic WebUI konfigurierbar
-
-<p align="center"><img src="Images/HB-UNI-Sensor-Blitz_small.png?raw=true"/></p>
-
-:arrow_right: [Projektseite HB-UNI-Sensor-Blitz](https://github.com/TomMajor/SmartHome/tree/master/HB-UNI-Sensor-Blitz)
-
-
 ## HB-Sec-WDS-2
 
 - Wassermelder mit Leitfähigkeitsmessung zwischen den Elektroden
@@ -112,39 +93,12 @@ Bei Fragen oder Problemen also bitte in den entsprechenden Threads im [HomeMatic
   - Trocken/Wasser Erkennung (4 Elektroden, 2+2)
   - Trocken/Feucht/Wasser Erkennung (5 Elektroden, 2+2+1)
 - per define im Sketch sind zwei Varianten möglich:
-  - HM-Sec-WDS-2 Original, keine Add-On Installation nötig
-  - HB-Sec-WDS-2, dieser hat zusätzlich die Batteriespannung des Gerätes als Datenpunkt in der Zentrale, dafür ist mein [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) erforderlich
+  - HM-Sec-WDS-2 Original
+  - HB-Sec-WDS-2, dieser hat zusätzlich die Batteriespannung des Gerätes als Datenpunkt in der Zentrale, dafür ist OpenCCU ab Version 3.89.16.20261223 erforderlich
 
 <p align="center"><img src="Images/HB-Sec-WDS-2_small.jpg?raw=true"/></p>
 
 :arrow_right: [Projektseite HB-Sec-WDS-2](https://github.com/TomMajor/SmartHome/tree/master/HB-Sec-WDS-2)
-
-
-## HB-UNI-Sensor-Heizung
-
-- Der HB-UNI-Sensor-Heizung ist ein vom Universalsensor/HB-UNI-Sensor1 abgeleitetes Gerät
-- Es ist ein Schwellwertschalter, der bei Unter- und Überschreitung eines bestimmten Sensorwertes möglichst zeitnah ein Telegramm an die Zentrale sendet
-- Die hier dargestellte Konfiguration ist für die kontaktlose Überwachung einer LED (Brenner), dabei wird die Helligkeit mittels eines MAX44009 gemessen
-- Natürlich sind auch andere Messwerte wie Temperatur oder Luftfeuchtigkeit zur Auslösung bei einem bestimmten Schwellwert möglich
-
-<p align="center"><img src="Images/HB-UNI-Sensor-Heizung_small.jpg?raw=true"/></p>
-
-:arrow_right: [Projektseite HB-UNI-Sensor-Heizung](https://github.com/TomMajor/SmartHome/tree/master/HB-UNI-Sensor-Heizung)
-
-
-## HB-TM-Devices-AddOn
-
-- Ein OpenCCU AddOn zur Unterstützung meiner Projekte/Geräte:
-  - HB-UNI-Sensor1
-  - HB-UNI-Sensor2..6 (Benutzerspezifische Sensordaten)
-  - HB-SEN-LJet
-  - HB-UNI-Sensor-Heizung
-  - HB-UNI-Sensor-Blitz
-  - HB-Sec-WDS-2
-
-<p align="center"><img src="Images/HB-TM-Devices-AddOn_small.png?raw=true"/></p>
-
-:arrow_right: [Projektseite HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)
 
 
 ## HB-CC1101-Testbench
@@ -168,19 +122,6 @@ Bei Fragen oder Problemen also bitte in den entsprechenden Threads im [HomeMatic
 <p align="center"><img src="Images/HB_SCI_3_FM_small.jpg?raw=true"/></p>
 
 :arrow_right: [Projektseite HB-SCI-3-FM](https://github.com/TomMajor/SmartHome/tree/master/HB-SCI-3-FM)
-
-
-## HB-TM-JP-AddOn-Reduced
-
-- Ein Stripdown von Jérômes [JP-HB-Devices-addon](https://github.com/jp112sdl/JP-HB-Devices-addon) zur Unterstützung nur dieser 3 Projekte/Geräte:
-  - [HB-Dis-EP-42BW](https://github.com/jp112sdl/HB-Dis-EP-42BW) (4,2" ePaper Display)
-  - [HB-RC-12-EP](https://github.com/jp112sdl/HB-RC-12-EP) (12 Kanal Fernbedienung mit ePaper)
-  - [HB-OU-MP3-LED](https://github.com/jp112sdl/HB-OU-MP3-LED) (Funkgong mit MP3-Wiedergabe und LED-Signalisierung)
-  - außerdem ist mein [Script Helper](https://github.com/TomMajor/SmartHome/tree/master/HB-Dis-EP-42BW#script-helper) für das 4,2" ePaper Display enthalten.<br>
-
-<p align="center"><img src="Images/HB-TM-JP-AddOn-Reduced_small.png?raw=true"/></p>
-
-:arrow_right: [Projektseite HB-TM-JP-AddOn-Reduced](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-JP-AddOn-Reduced)
 
 
 ## Diverse Platinen

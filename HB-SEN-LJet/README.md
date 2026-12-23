@@ -71,7 +71,7 @@
 
 ## OpenCCU Installation
 
-Einstellungen/Systemsteuerung/Zusatzsoftware -> Datei [hb-tm-devices-addon.tgz](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn/CCU_RM) installieren.
+Das Gerät wird ab OpenCCU Version 3.89.16.20261223 nativ unterstützt, kein AddOn notwendig.
 
 
 ## Links

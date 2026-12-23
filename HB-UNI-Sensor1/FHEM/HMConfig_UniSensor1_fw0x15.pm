@@ -96,7 +96,6 @@ sub CUL_HM_ParseUniSensor1(@){
         push (@events, [$shash, 1, 'brightness:' . $brightness]);
         
         # digital input, momentan nur 1Bit benötigt und ausgewertet
-        # ! Ab Firmware 1.5 in den HB-UNI-Sensor2 verschoben !
         #my $digInput0 = 0;
         #if ($digInputByte & 1) { $digInput0 = 1; }
         #$stateMsg .= ' I: ' . $digInput0;
